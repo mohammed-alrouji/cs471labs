@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta name="keywords" content="Books, recent, Learning, library"> 
+<meta name="description" content="Books website"> 
+<meta name="author" content="author name">
+<meta charset="UTF-8">
+
+</head>
+<body>
+<table border="2">
+<caption>Table1:table of fruits and their prices</caption>
+<tr>
+ <th>fruit</th>
+ <th>price</th>   
+</tr>
+<tr>
+    <td>apple</td>
+    <td>0.25$</td>
+</tr>
+<tr>
+ <td>orange</td>
+ <td>0.50$</td>   
+</tr>
+<tr>
+    <td>banana</td>
+    <td>1.00$</td>
+</tr>
+<tr>
+    <td>pineapple</td>
+    <td>2.00$</td>
+</tr>
+</table> 
+</table> 
+<table border="1">
+        <caption>Table 2: A more complex sample table</caption>
+        <tr>
+            <td rowspan="2" >
+                <img src="{% static 'fbby1h_1.webp' %}" alt="Sand dunes in the desert" width="170" height="140">
+            </td>
+            <th colspan="4" >
+                Camelid comparison<br>
+                Approximate as of 6/2011
+            </th>
+        </tr>
+        <tr>
+            <th># of humps</th>
+            <th>Indigenous region</th>
+            <th>Spits?</th>
+            <th>Produces wool?</th>
+        </tr>
+        <tr>
+            <th scope="row">Dromedary</th>
+            <td>1</td>
+            <td>Arabian Peninsula</td>
+            <td>Yes</td>
+            <td>Yes</td>
+        </tr>
+        <tr>
+            <th scope="row">Camels (bactrian)</th>
+            <td>2</td>
+            <td>Africa/Asia</td>
+            <td>Yes</td>
+            <td>Yes</td>
+        </tr>
+        <tr>
+            <th scope="row">Llamas</th>
+            <td>1</td>
+            <td>Andes Mountains</td>
+            <td>Yes</td>
+            <td>Yes</td>
+        </tr>
+    </table>
+</body>
+</html>
