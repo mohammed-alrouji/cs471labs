@@ -1,0 +1,11 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+
+
+  Number of books:{{ stats.count }}
+  Total price:{{ stats.total }}
+  Average price:{{ stats.avg }}
+  Maximum price:{{ stats.max }}
+  Minimum price:{{ stats.min }}
+
+{% endblock content %}

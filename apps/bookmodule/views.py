@@ -1,5 +1,6 @@
 from django.shortcuts import render
-from .models import Book
+from django.db.models import Q, Count, Sum, Avg, Max, Min
+from .models import Book,Address
 def index(request):
     return render(request, "bookmodule/index.html")
 def list_books(request):
@@ -44,9 +45,35 @@ def simple_query(request):
     mybooks=Book.objects.filter(title__icontains='and') # <- multiple objects
     return render(request, 'bookmodule/bookList.html', {'books':mybooks})
 def complex_query(request):
-    mybooks=books=Book.objects.filter(author__isnull =
-    False).filter(title__icontains='and').filter(edition__gte = 2).exclude(price__lte = 100)[:10]
+    mybooks=books=Book.objects.filter(author__isnull =False).filter(title__icontains='and').filter(edition__gte = 2).exclude(price__lte = 100)[:10]
     if len(mybooks)>=1:
         return render(request, 'bookmodule/bookList.html', {'books':mybooks})
     else:
         return render(request, 'bookmodule/index.html')
+def task1(request):
+    mybooks = Book.objects.filter(Q(price__lte=80))
+    return render(request, 'bookmodule/bookList.html', {'books':mybooks})
+
+def task2(request):
+    mybooks = Book.objects.filter(
+    Q(edition__gt=3) & (Q(title__icontains='qu') | Q(author__icontains='qu')))
+    return render(request, 'bookmodule/bookList.html', {'books':mybooks})
+def task3(request):
+    mybooks = Book.objects.filter(
+        ~Q(edition__gt=3) & (~Q(title__icontains='qu') | ~Q(author__icontains='qu')) )
+    return render(request, 'bookmodule/bookList.html',{'books':mybooks})
+def task4(request):
+    mybooks = Book.objects.order_by('title')          # A -> Z
+    return render(request, 'bookmodule/bookList.html',{'books':mybooks})
+def task5(request):
+    stats = Book.objects.aggregate(
+        count=Count('id'),          
+        total=Sum('price'),         
+        avg=Avg('price'),           
+        max=Max('price'),           
+        min=Min('price'),           
+    )
+    return render(request, 'bookmodule/task5.html', {'stats': stats})
+def task7(request):
+    cities = Address.objects.annotate(num_students=Count('student'))
+    return render(request, 'bookmodule/task7.html', {'cities': cities})
