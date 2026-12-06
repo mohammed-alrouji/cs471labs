@@ -9,4 +9,7 @@ urlpatterns = [
     path('html5/text/formatting',views.formatting,name='books.formatting'),
     path('html5/listing',views.listing,name='books.listing'),
     path('html5/table',views.table,name='books.table'),
+    path('search/',views.search,name='books.search'),
+    path('complex/query',views.complex_query,name='books.comlexquery'),
+    path('simple/query',views.simple_query,name='books.simplequery'),
 ]
