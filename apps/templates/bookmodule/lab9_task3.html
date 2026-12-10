@@ -1,0 +1,8 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+{% for p in publishers %}
+name:{{ p.name }}
+oldest book title:{{ p.oldest_book.title }}
+date:{{ p.oldest_date}}
+{% endfor %}
+{% endblock content %}

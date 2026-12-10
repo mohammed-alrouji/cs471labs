@@ -1,0 +1,7 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+{% for p in publishers %}
+name:{{ p.name }} average price:{{ p.avg_price}}
+min price:{{ p.min_price }} max price:{{ p.max_price }}
+{% endfor %}
+{% endblock content %}

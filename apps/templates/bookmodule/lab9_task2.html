@@ -1,0 +1,8 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+{% for p in publishers %}
+name:{{ p.name }}
+{% for b in p.books.all %}title:{{ b.title }} quantity:({{ b.quantity }}) {% endfor %}
+total stock:{{ p.total_stock }}
+{% endfor %}
+{% endblock content %}

@@ -1,0 +1,8 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+{% for b in books %}
+title:{{ b.title }}
+quantity:{{ b.quantity }}
+percentage:{{ b.percentage }}%
+{% endfor %}
+{% endblock content %}

@@ -1,0 +1,6 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+{% for p in publishers %}
+name:{{ p.name }} count:{{ p.high_count }}quantity:{{ p.high_quantity }}
+{% endfor %}
+{% endblock content %}
